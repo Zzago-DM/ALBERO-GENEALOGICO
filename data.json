@@ -1587,7 +1587,34 @@
     {
       "id": "3a9de928-a5b9-4ae1-9a52-40ce3d5ec7e4",
       "name": "FELIX MARLOWE",
-      "nodes": [],
+      "nodes": [
+        {
+          "id": "e7526219-8406-48f7-a381-b05ea0a6fe97",
+          "name": "Nuovo account",
+          "x": -95,
+          "y": 0,
+          "classes": [],
+          "role": "",
+          "race": "",
+          "pronouns": [],
+          "birth": "",
+          "death": "",
+          "notes": "",
+          "color": "#3f6b4a",
+          "photo": null,
+          "scale": 1,
+          "show": {
+            "name": true,
+            "classes": true,
+            "role": true,
+            "race": true,
+            "years": true,
+            "pronouns": false,
+            "notes": false
+          },
+          "main": false
+        }
+      ],
       "edges": [],
       "view": {
         "panX": 0,
@@ -1599,15 +1626,28 @@
         "chapters": []
       },
       "social": {
-        "profiles": {},
+        "profiles": {
+          "e7526219-8406-48f7-a381-b05ea0a6fe97": {
+            "username": "nuovo_account",
+            "name": "",
+            "website": "",
+            "bio": "",
+            "nPosts": "",
+            "nFollowers": "",
+            "nFollowing": "",
+            "verified": false,
+            "avatar": null,
+            "created": true
+          }
+        },
         "follows": [],
         "posts": [],
         "stories": [],
-        "acting": null
+        "acting": "e7526219-8406-48f7-a381-b05ea0a6fe97"
       }
     }
   ],
-  "currentId": "050ce71b-d79c-42dc-a82e-332a30526afb",
+  "currentId": "3a9de928-a5b9-4ae1-9a52-40ce3d5ec7e4",
   "dms": {
     "threads": [
       {
@@ -1681,35 +1721,13 @@
     "hidden": true,
     "cover": "#6b5a3a",
     "edges": [],
-    "nodes": [
-      {
-        "id": "e7526219-8406-48f7-a381-b05ea0a6fe97",
-        "name": "Nuovo account",
-        "color": "#3f6b4a",
-        "photo": null,
-        "x": 0,
-        "y": 0
-      }
-    ],
+    "nodes": [],
     "social": {
-      "profiles": {
-        "e7526219-8406-48f7-a381-b05ea0a6fe97": {
-          "username": "nuovo_account",
-          "name": "",
-          "website": "",
-          "bio": "",
-          "nPosts": "",
-          "nFollowers": "",
-          "nFollowing": "",
-          "verified": false,
-          "avatar": null,
-          "created": true
-        }
-      },
+      "profiles": {},
       "follows": [],
       "posts": [],
       "stories": [],
-      "acting": "e7526219-8406-48f7-a381-b05ea0a6fe97"
+      "acting": null
     }
   }
 }
