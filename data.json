@@ -1653,7 +1653,25 @@
           }
         },
         "follows": [],
-        "posts": [],
+        "posts": [
+          {
+            "id": "c2793245-796e-4010-ba38-3518fdd9c4c9",
+            "author": "3bb77e20-cba1-4efb-b12e-a0d3e19577ca",
+            "images": [
+              "social/3a9de928-fd9c490b000044.jpg"
+            ],
+            "text": "",
+            "date": "",
+            "place": "",
+            "nLikes": "",
+            "nComments": "",
+            "at": 1795440050040,
+            "tags": [],
+            "tagPos": [],
+            "likes": [],
+            "comments": []
+          }
+        ],
         "stories": [],
         "acting": "3bb77e20-cba1-4efb-b12e-a0d3e19577ca"
       }
