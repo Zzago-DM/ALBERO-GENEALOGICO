@@ -1561,6 +1561,21 @@
         "stories": [],
         "acting": null
       }
+    },
+    {
+      "id": "44eee9fb-144f-4c5d-b8c2-f3466fad976a",
+      "name": "SPIDER-INK",
+      "nodes": [],
+      "edges": [],
+      "view": {
+        "panX": 0,
+        "panY": 0,
+        "zoom": 1
+      },
+      "cover": "#1f3b2c",
+      "story": {
+        "chapters": []
+      }
     }
   ],
   "currentId": "e0f216d1-9f5b-4f51-8b4c-fe5425491384",
