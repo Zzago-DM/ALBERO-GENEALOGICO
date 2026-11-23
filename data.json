@@ -1683,8 +1683,8 @@
     "edges": [],
     "nodes": [
       {
-        "id": "a9708b99-2217-4e7d-99f5-6b9343c87358",
-        "name": "friendlyspidey",
+        "id": "e7526219-8406-48f7-a381-b05ea0a6fe97",
+        "name": "Nuovo account",
         "color": "#3f6b4a",
         "photo": null,
         "x": 0,
@@ -1693,8 +1693,8 @@
     ],
     "social": {
       "profiles": {
-        "a9708b99-2217-4e7d-99f5-6b9343c87358": {
-          "username": "friendlyspidey",
+        "e7526219-8406-48f7-a381-b05ea0a6fe97": {
+          "username": "nuovo_account",
           "name": "",
           "website": "",
           "bio": "",
@@ -1702,14 +1702,14 @@
           "nFollowers": "",
           "nFollowing": "",
           "verified": false,
-          "avatar": "social/__extra_-cea889f661a141.jpg",
+          "avatar": null,
           "created": true
         }
       },
       "follows": [],
       "posts": [],
       "stories": [],
-      "acting": "a9708b99-2217-4e7d-99f5-6b9343c87358"
+      "acting": "e7526219-8406-48f7-a381-b05ea0a6fe97"
     }
   }
 }
