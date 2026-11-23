@@ -1575,10 +1575,39 @@
       "cover": "#1f3b2c",
       "story": {
         "chapters": []
+      },
+      "social": {
+        "profiles": {},
+        "follows": [],
+        "posts": [],
+        "stories": [],
+        "acting": null
+      }
+    },
+    {
+      "id": "3a9de928-a5b9-4ae1-9a52-40ce3d5ec7e4",
+      "name": "FELIX MARLOWE",
+      "nodes": [],
+      "edges": [],
+      "view": {
+        "panX": 0,
+        "panY": 0,
+        "zoom": 1
+      },
+      "cover": "#7a4a1e",
+      "story": {
+        "chapters": []
+      },
+      "social": {
+        "profiles": {},
+        "follows": [],
+        "posts": [],
+        "stories": [],
+        "acting": null
       }
     }
   ],
-  "currentId": "e0f216d1-9f5b-4f51-8b4c-fe5425491384",
+  "currentId": "f19ec9de-106c-436e-a987-0c1a50b22067",
   "dms": {
     "threads": [
       {
