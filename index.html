@@ -1062,6 +1062,7 @@
   .opt.acc-new small{display:block;font-weight:500;font-size:11.5px;color:var(--on-ink-muted);margin-top:2px}
   .acc-del-wrap{margin-top:22px;padding-top:14px;border-top:1px solid #2c2416}
   .pbtn.acc-del{flex:none;background:#3a1d17;color:#f0b9a8}
+  .pbtn.acc-link{flex:none;background:#2a2f1c;color:#e6dcb0}
 </style>
 </head>
 <body class="view-library">
@@ -1366,6 +1367,12 @@
 
         <div class="field">
           <label class="schip main-chip"><input type="checkbox" id="fMain"> ★ Personaggio principale di questo albero</label>
+        </div>
+
+        <div class="field">
+          <label>📱 Account social</label>
+          <select id="fSocial"><option value="">— nessuno —</option></select>
+          <div id="fSocialHint" style="font-size:12px;color:var(--muted,#8a7a5a);margin-top:5px;line-height:1.4"></div>
         </div>
 
         <div class="field">
@@ -2316,6 +2323,7 @@ function openForm(id){
   const show = n ? Object.assign(defaultShow(), n.show||{}) : defaultShow();
   document.querySelectorAll("#showGrid input").forEach(cb=>{ cb.checked = !!show[cb.dataset.k]; });
   document.getElementById("fMain").checked = !!(n && n.main);
+  fillSocialLink(id||null);
 
   document.getElementById("overlay").classList.add("show");
   setTimeout(()=>document.getElementById("fName").focus(),40);
@@ -2354,6 +2362,8 @@ function saveForm(){
     t.nodes.push(Object.assign({id:savedId, x:c.x-95+(Math.random()*40-20), y:c.y-50+(Math.random()*40-20)}, data));
   }
   if(data.main) t.nodes.forEach(x=>{ if(x.id!==savedId) x.main=false; });   // un solo principale per albero
+  const sl=document.getElementById("fSocial");
+  if(sl && sl.value && !sl.disabled){ const u=prof(sl.value).username; if(linkExtraToBook(sl.value, t, savedId)) toast("📱 Account @"+u+" collegato a "+(data.name||"questo personaggio"), 3000); }
   save(); closeForm(); renderSidebar(); renderNodes(); renderEdges();
 }
 function deleteCurrent(){
@@ -3785,7 +3795,7 @@ function scrEditProfile(){
     ${ufHTML("Numero di follower","nFollowers",e.nFollowers,SOC_LIM.num,{num:true,ph:`automatico (${followersOf(id).length})`})}
     ${ufHTML("Numero di seguiti","nFollowing",e.nFollowing,SOC_LIM.num,{num:true,ph:`automatico (${followingOf(id).length})`,hint:"Se lasci vuoto, il numero si conta da solo con i personaggi dell'albero."})}
     <label class="ck"><input type="checkbox" data-f="verified" ${e.verified?"checked":""}> Segno ufficiale</label>
-    ${charTree(id).hidden?`<div class="acc-del-wrap"><button class="pbtn acc-del" data-a="acc-del" data-id="${esc(id)}">🗑 Elimina questo account</button><div class="hint">È un account senza albero: eliminandolo spariscono anche i suoi post e le sue storie.</div></div>`:""}
+    ${charTree(id).hidden?`<div class="acc-del-wrap"><button class="pbtn acc-link" data-a="acc-link" data-id="${esc(id)}">📖 Collega a un albero</button><div class="hint" style="margin-bottom:14px">Crea il personaggio con questo nome nel libro che scegli e gli passa tutto il social dell'account.</div><button class="pbtn acc-del" data-a="acc-del" data-id="${esc(id)}">🗑 Elimina questo account</button><div class="hint">È un account senza albero: eliminandolo spariscono anche i suoi post e le sue storie.</div></div>`:""}
   </div></div>`;
 }
 function scrCompose(){
@@ -3903,6 +3913,8 @@ function extraAction(A, el){
     toast("✦ Nuovo account senza albero: scegli nome e nome utente");
     return;
   }
+  if(A==="acc-link"){ soc.sheet={k:"linkbook", id:el.dataset.id}; renderSocial(); return; }
+  if(A==="acc-linkto"){ linkFromSocial(el.dataset.id, el.dataset.t); return; }
   if(A==="acc-del"){
     const id=el.dataset.id, r=charRef(id); if(!r||!r.t.hidden) return;
     if(!confirm("Eliminare l'account @"+prof(id).username+"? Spariscono anche i suoi post e le sue storie.")) return;
@@ -4051,7 +4063,7 @@ function socHandleClick(ev){
   if(A.startsWith("sv-") || A.startsWith("story-")){ storyAction(A, el); return; }
   if(A.startsWith("crop-")){ cropAction(A, el); return; }
   if(A.startsWith("tg-")){ tagAction(A, el, ev); return; }
-  if(A==="acc-new"||A==="acc-del"){ extraAction(A, el); return; }
+  if(A.startsWith("acc-")){ extraAction(A, el); return; }
   switch(A){
     case "close-social": closeSocial(); break;
     case "tab": soc.stack=[]; soc.sheet=null;
@@ -5072,6 +5084,106 @@ function postMediaTap(id, el){
     if(soc.showTags.has(id)) soc.showTags.delete(id); else soc.showTags.add(id);
     document.querySelectorAll(`#soScreen .po-media[data-id="${CSS.escape(id)}"] .po-slide`).forEach(s=>s.classList.toggle("show-tags", soc.showTags.has(id)));
   }, 330);
+}
+
+
+/* ============================================================
+   COLLEGARE UN ACCOUNT SENZA ALBERO A UN LIBRO
+   Sposta tutto il social dell'account (profilo, post, storie, follow, like,
+   commenti, tag, messaggi) su un personaggio nuovo o già esistente del libro.
+============================================================ */
+// profili social "usati davvero" (senza contare il solo fatto di averlo scelto una volta)
+function realSocialSet(){
+  const u=new Set();
+  allBooks().forEach(t=>{
+    const s=socOf(t);
+    Object.entries(s.profiles).forEach(([id,p])=>{ if(p && (p.avatar||p.bio||p.website||p.name||p.verified||p.nPosts||p.nFollowers||p.nFollowing)) u.add(id); });
+    s.posts.forEach(p=>{ u.add(p.author); p.likes.forEach(l=>u.add(l.by)); p.comments.forEach(c=>u.add(c.author)); });
+    s.stories.forEach(st=>{ u.add(st.author); st.likes.forEach(l=>u.add(l.by)); });
+    s.follows.forEach(f=>{ u.add(f.from); u.add(f.to); });
+  });
+  DM().threads.forEach(t=>{ if(t.msgs.length) t.members.forEach(m=>u.add(m)); });
+  return u;
+}
+function remapCharId(oldId, newId){
+  const r=x=>x===oldId?newId:x;
+  allBooks().forEach(t=>{
+    const s=socOf(t);
+    s.posts.forEach(p=>{ p.author=r(p.author); p.likes.forEach(l=>l.by=r(l.by)); p.tags=p.tags.map(r);
+      (p.tagPos||[]).forEach(x=>x.id=r(x.id)); p.comments.forEach(c=>{ c.author=r(c.author); c.likes.forEach(l=>l.by=r(l.by)); }); });
+    s.stories.forEach(st=>{ st.author=r(st.author); st.likes.forEach(l=>l.by=r(l.by)); (st.tags||[]).forEach(x=>x.id=r(x.id)); });
+    s.follows.forEach(f=>{ f.from=r(f.from); f.to=r(f.to); });
+    s.follows=s.follows.filter(f=>f.from!==f.to);
+    if(s.acting===oldId) s.acting=newId;
+  });
+  const d=DM();
+  d.threads.forEach(t=>{ t.members=[...new Set(t.members.map(r))]; t.msgs.forEach(m=>{ m.from=r(m.from); m.likes=[...new Set(m.likes.map(r))]; }); });
+  if(d.acting===oldId) d.acting=newId;
+}
+function bookCenter(t){
+  if(!t.nodes.length) return {x:0,y:0};
+  const xs=t.nodes.map(n=>n.x||0), ys=t.nodes.map(n=>n.y||0);
+  return {x:(Math.min(...xs)+Math.max(...xs))/2, y:Math.max(...ys)+160};
+}
+// collega l'account senza albero "oldId" al libro t: se targetId è dato usa quel personaggio, altrimenti ne crea uno nuovo
+function linkExtraToBook(oldId, t, targetId){
+  const X=EXTRA(), xs=socOf(X), ts=socOf(t);
+  const xn=X.nodes.find(n=>n.id===oldId); if(!xn) return null;
+  const p=xs.profiles[oldId] || {username:"",name:"",website:"",bio:"",nPosts:"",nFollowers:"",nFollowing:"",verified:false,avatar:null};
+  let newId=targetId;
+  if(!newId){
+    newId=oldId;
+    const c=bookCenter(t);
+    t.nodes.push({id:newId, name:p.name||xn.name||p.username||"Nuovo personaggio", x:c.x-95, y:c.y,
+      classes:[], role:"", race:"", pronouns:[], birth:"", death:"", notes:"", color:xn.color||DEFAULT_COLOR, photo:null,
+      scale:1, show:defaultShow(), main:false});
+  }
+  // il nome utente deve restare unico nel libro
+  let u=p.username||slugName(p.name||xn.name), base=u, i=2;
+  while(t.nodes.some(n=>n.id!==newId && ts.profiles[n.id] && ts.profiles[n.id].username.toLowerCase()===u.toLowerCase())) u=base+(i++);
+  ts.profiles[newId]=Object.assign({}, p, {username:u, created:true});
+  delete xs.profiles[oldId];
+  ts.posts.push(...xs.posts.filter(x=>x.author===oldId)); xs.posts=xs.posts.filter(x=>x.author!==oldId);
+  ts.stories.push(...xs.stories.filter(x=>x.author===oldId)); xs.stories=xs.stories.filter(x=>x.author!==oldId);
+  ts.follows.push(...xs.follows.filter(f=>f.from===oldId)); xs.follows=xs.follows.filter(f=>f.from!==oldId);
+  X.nodes=X.nodes.filter(n=>n.id!==oldId);
+  if(xs.acting===oldId) xs.acting=null;
+  if(newId!==oldId) remapCharId(oldId, newId);
+  return newId;
+}
+
+/* ---------- dal social: Modifica profilo → Collega a un albero ---------- */
+DM_SHEETS.linkbook=function(sh){
+  const id=sh.id;
+  return `<div class="sh-t">Collega @${esc(prof(id).username)} a un albero</div>
+    <div class="sec-h" style="font-size:12px;font-weight:500;color:var(--on-ink-muted);padding-top:2px">Nel libro che scegli verrà creato il personaggio «${esc(displayName(id)||prof(id).username)}» con tutto il suo social.</div>
+    ${state.trees.map(t=>`<div class="row" data-a="acc-linkto" data-id="${esc(id)}" data-t="${esc(t.id)}"><span class="av" style="background:${t.cover||"#6b1f1f"};color:#f4e7c8">📖</span>
+      <div class="tx"><span class="t1">${esc(t.name||"Senza titolo")}</span><small>${t.nodes.length} personaggi</small></div></div>`).join("")}
+    <button class="opt" data-a="sheet-x">Annulla</button>`;
+};
+function linkFromSocial(id, treeId){
+  const t=state.trees.find(x=>x.id===treeId); if(!t) return;
+  if(!confirm(`Collegare @${prof(id).username} al libro «${t.name||"Senza titolo"}»?\nVerrà creato lì il personaggio con il suo nome e tutto il suo social.`)) return;
+  const nid=linkExtraToBook(id, t, null); if(!nid) return;
+  socBookId=null; currentId=t.id; socOf(t).acting=nid;
+  soc.edit=null; soc.sheet=null; soc.stack=[]; soc.tab="profile"; soc.lastKey="";
+  save(); renderAll();
+  toast("📖 Collegato al libro «"+(t.name||"Senza titolo")+"»", 3000);
+}
+
+/* ---------- dall'albero: scheda del personaggio → Account social ---------- */
+function fillSocialLink(nodeId){
+  const sel=document.getElementById("fSocial"), hint=document.getElementById("fSocialHint"); if(!sel) return;
+  const X=EXTRA();
+  sel.innerHTML=`<option value="">— nessuno —</option>`+X.nodes.map(n=>{ const p=socOf(X).profiles[n.id]; const u=p&&p.username?p.username:slugName(n.name);
+    return `<option value="${esc(n.id)}">@${esc(u)}${n.name?" — "+esc(n.name):""}</option>`; }).join("");
+  sel.value=""; sel.disabled=false; hint.textContent="";
+  if(nodeId && realSocialSet().has(nodeId)){
+    sel.disabled=true;
+    hint.textContent=`Questo personaggio ha già un suo profilo social (@${prof(nodeId).username}): per non perdere dati non si può collegare un altro account.`;
+  } else if(!X.nodes.length){
+    sel.disabled=true; hint.textContent="Non hai account senza albero da collegare. Li crei dal Social, in «Cambia account».";
+  } else hint.textContent="Se scegli un account, il suo profilo, i post, le storie, i follower e i messaggi diventano di questo personaggio.";
 }
 
 /* ============================================================
