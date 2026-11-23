@@ -1612,13 +1612,13 @@
             "pronouns": false,
             "notes": false
           },
-          "main": false
+          "main": true
         }
       ],
       "edges": [],
       "view": {
-        "panX": 217.86394843393452,
-        "panY": 189.48173122590947,
+        "panX": 209.53061510060115,
+        "panY": 320.8150645592427,
         "zoom": 0.8893116084643862
       },
       "cover": "#7a4a1e",
