@@ -1587,11 +1587,38 @@
     {
       "id": "3a9de928-a5b9-4ae1-9a52-40ce3d5ec7e4",
       "name": "FELIX MARLOWE",
-      "nodes": [],
+      "nodes": [
+        {
+          "id": "3bb77e20-cba1-4efb-b12e-a0d3e19577ca",
+          "x": -95.65364892910489,
+          "y": 17.053406845331484,
+          "name": "Felix",
+          "classes": [],
+          "role": "",
+          "race": "",
+          "pronouns": [],
+          "birth": "",
+          "death": "",
+          "notes": "",
+          "color": "#3f6b4a",
+          "photo": null,
+          "scale": 1,
+          "show": {
+            "name": true,
+            "classes": true,
+            "role": true,
+            "race": true,
+            "years": true,
+            "pronouns": false,
+            "notes": false
+          },
+          "main": false
+        }
+      ],
       "edges": [],
       "view": {
-        "panX": 209.53061510060115,
-        "panY": 320.8150645592427,
+        "panX": 196.62738929414954,
+        "panY": 200.49248391408145,
         "zoom": 0.8893116084643862
       },
       "cover": "#7a4a1e",
@@ -1611,12 +1638,23 @@
             "verified": false,
             "avatar": null,
             "created": true
+          },
+          "3bb77e20-cba1-4efb-b12e-a0d3e19577ca": {
+            "username": "felix",
+            "name": "",
+            "website": "",
+            "bio": "",
+            "nPosts": "",
+            "nFollowers": "",
+            "nFollowing": "",
+            "verified": false,
+            "avatar": null
           }
         },
         "follows": [],
         "posts": [],
         "stories": [],
-        "acting": null
+        "acting": "3bb77e20-cba1-4efb-b12e-a0d3e19577ca"
       }
     }
   ],
