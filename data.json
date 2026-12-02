@@ -1612,7 +1612,7 @@
             "pronouns": false,
             "notes": false
           },
-          "main": false
+          "main": true
         },
         {
           "id": "d6e1f5c3-99d0-4b53-b9be-bf7f89fb1d15",
@@ -1643,9 +1643,9 @@
       ],
       "edges": [],
       "view": {
-        "panX": 196.62738929414954,
-        "panY": 200.49248391408145,
-        "zoom": 0.8893116084643862
+        "panX": 182.77087966874257,
+        "panY": 391.3796952154269,
+        "zoom": 0.6057723313002966
       },
       "cover": "#7a4a1e",
       "story": {
@@ -1676,6 +1676,17 @@
             "verified": false,
             "avatar": "social/3a9de928-35909b631b6547.jpg",
             "created": true
+          },
+          "d6e1f5c3-99d0-4b53-b9be-bf7f89fb1d15": {
+            "username": "zephrym",
+            "name": "",
+            "website": "",
+            "bio": "",
+            "nPosts": "",
+            "nFollowers": "",
+            "nFollowing": "",
+            "verified": false,
+            "avatar": null
           }
         },
         "follows": [],
