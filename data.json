@@ -1613,6 +1613,32 @@
             "notes": false
           },
           "main": false
+        },
+        {
+          "id": "d6e1f5c3-99d0-4b53-b9be-bf7f89fb1d15",
+          "x": -152.99290554064888,
+          "y": 334.9793296578099,
+          "name": "Zephrym",
+          "classes": [],
+          "role": "",
+          "race": "",
+          "pronouns": [],
+          "birth": "",
+          "death": "",
+          "notes": "",
+          "color": "#7d3a36",
+          "photo": null,
+          "scale": 1,
+          "show": {
+            "name": true,
+            "classes": true,
+            "role": true,
+            "race": true,
+            "years": true,
+            "pronouns": false,
+            "notes": false
+          },
+          "main": false
         }
       ],
       "edges": [],
