@@ -1690,7 +1690,38 @@
             "created": true
           }
         },
-        "follows": [],
+        "follows": [
+          {
+            "from": "d6e1f5c3-99d0-4b53-b9be-bf7f89fb1d15",
+            "to": "3bb77e20-cba1-4efb-b12e-a0d3e19577ca",
+            "at": 1796201831062
+          },
+          {
+            "from": "d6e1f5c3-99d0-4b53-b9be-bf7f89fb1d15",
+            "to": "1bdd0544-71b1-4371-bf0c-89712a72bd7c",
+            "at": 1796201831410
+          },
+          {
+            "from": "d6e1f5c3-99d0-4b53-b9be-bf7f89fb1d15",
+            "to": "4d3dda6b-2712-44e4-8c51-c4de5d8b2c2a",
+            "at": 1796201832530
+          },
+          {
+            "from": "d6e1f5c3-99d0-4b53-b9be-bf7f89fb1d15",
+            "to": "dcdaa1e3-6c21-4288-b951-7ce9d4543701",
+            "at": 1796201834615
+          },
+          {
+            "from": "d6e1f5c3-99d0-4b53-b9be-bf7f89fb1d15",
+            "to": "a4784486-8866-4daf-837f-74c7ac1a323c",
+            "at": 1796201835081
+          },
+          {
+            "from": "d6e1f5c3-99d0-4b53-b9be-bf7f89fb1d15",
+            "to": "16ada38d-7dfa-48e9-9f65-bb78a600f9dd",
+            "at": 1796201835429
+          }
+        ],
         "posts": [
           {
             "id": "c2793245-796e-4010-ba38-3518fdd9c4c9",
