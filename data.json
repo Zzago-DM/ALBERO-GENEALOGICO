@@ -710,7 +710,43 @@
             "created": false
           }
         },
-        "follows": [],
+        "follows": [
+          {
+            "from": "4d3dda6b-2712-44e4-8c51-c4de5d8b2c2a",
+            "to": "1bdd0544-71b1-4371-bf0c-89712a72bd7c",
+            "at": 1797200118778
+          },
+          {
+            "from": "4d3dda6b-2712-44e4-8c51-c4de5d8b2c2a",
+            "to": "dcdaa1e3-6c21-4288-b951-7ce9d4543701",
+            "at": 1797200119045
+          },
+          {
+            "from": "4d3dda6b-2712-44e4-8c51-c4de5d8b2c2a",
+            "to": "a4784486-8866-4daf-837f-74c7ac1a323c",
+            "at": 1797200119359
+          },
+          {
+            "from": "4d3dda6b-2712-44e4-8c51-c4de5d8b2c2a",
+            "to": "16ada38d-7dfa-48e9-9f65-bb78a600f9dd",
+            "at": 1797200119665
+          },
+          {
+            "from": "4d3dda6b-2712-44e4-8c51-c4de5d8b2c2a",
+            "to": "3bb77e20-cba1-4efb-b12e-a0d3e19577ca",
+            "at": 1797200121080
+          },
+          {
+            "from": "4d3dda6b-2712-44e4-8c51-c4de5d8b2c2a",
+            "to": "20cc6135-1d89-4ecb-bb77-a74bf2dde636",
+            "at": 1797200121478
+          },
+          {
+            "from": "4d3dda6b-2712-44e4-8c51-c4de5d8b2c2a",
+            "to": "d6e1f5c3-99d0-4b53-b9be-bf7f89fb1d15",
+            "at": 1797200121763
+          }
+        ],
         "posts": [
           {
             "id": "a57bb4b0-f205-4135-bb85-9702b611ceaa",
@@ -2168,7 +2204,7 @@
       }
     }
   ],
-  "currentId": "e0f216d1-9f5b-4f51-8b4c-fe5425491384",
+  "currentId": "f19ec9de-106c-436e-a987-0c1a50b22067",
   "dms": {
     "threads": [
       {
