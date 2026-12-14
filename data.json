@@ -647,7 +647,7 @@
             "nFollowing": "",
             "verified": false,
             "avatar": null,
-            "created": true
+            "created": false
           },
           "97548225-9386-4730-a906-4e007b74c320": {
             "username": "krono",
@@ -852,7 +852,7 @@
           }
         ],
         "stories": [],
-        "acting": "131b6a66-fba1-4f0d-82b1-a3f4b95cbb11"
+        "acting": "4d3dda6b-2712-44e4-8c51-c4de5d8b2c2a"
       }
     },
     {
@@ -2250,7 +2250,7 @@
       }
     }
   ],
-  "currentId": "f19ec9de-106c-436e-a987-0c1a50b22067",
+  "currentId": "c0f780bb-007c-4cf7-a869-4c1e586ad1b9",
   "dms": {
     "threads": [
       {
