@@ -1907,13 +1907,39 @@
             "notes": false
           },
           "main": false
+        },
+        {
+          "id": "c6dbeaf2-34e4-4ba3-a2c0-0e5a2eec3be2",
+          "x": -552.9711286098816,
+          "y": 345.1092418660768,
+          "name": "Ophelia",
+          "classes": [],
+          "role": "",
+          "race": "",
+          "pronouns": [],
+          "birth": "",
+          "death": "",
+          "notes": "",
+          "color": "#3a7d76",
+          "photo": null,
+          "scale": 1,
+          "show": {
+            "name": true,
+            "classes": true,
+            "role": true,
+            "race": true,
+            "years": true,
+            "pronouns": false,
+            "notes": false
+          },
+          "main": false
         }
       ],
       "edges": [],
       "view": {
-        "panX": 208.3785928252028,
-        "panY": 203.07493981476279,
-        "zoom": 0.44052234952085095
+        "panX": 230.65286267013616,
+        "panY": 362.04613389378017,
+        "zoom": 0.2
       },
       "cover": "#7a4a1e",
       "story": {
